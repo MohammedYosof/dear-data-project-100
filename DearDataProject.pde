@@ -28,3 +28,43 @@ void setup() {
   }
   for (Interaction inter : interactions) inter.buildWaffle();
 }
+
+void draw() {
+  image(waterBG, 0, 0);
+  drawWaterEffects();
+  
+  // Ripple at the cursor while dragging (matches the push effect on the pads)
+  if (mousePressed) {
+    noFill();
+    stroke(200, 235, 245, 90);
+    strokeWeight(1.5);
+    float r = (frameCount * 3) % 60;
+    ellipse(mouseX, mouseY, r * 2, r * 1.2);
+    ellipse(mouseX, mouseY, r * 1.2, r * 0.7);
+  }
+  
+  fill(240, 240, 245);
+  textSize(24);
+  text("Interactions", 80, 55);
+  textSize(13);
+  fill(160, 170, 190);
+  text("Interactions i have with others throughout a period of time", 80, 78);
+  
+  // Faint wavy guide lines behind each row of lily pads (20 per row) - now like gentle surface currents
+  noFill();
+  stroke(150, 200, 220, 40);
+  strokeWeight(1.5);
+  for (int r = 0; r < ceil(interactions.size() / 20.0); r++) {
+    beginShape();
+    for (int i = r * 20; i < min((r + 1) * 20, interactions.size()); i++) {
+      vertex(interactions.get(i).originalX, interactions.get(i).originalY);
+    }
+    endShape();
+  }
+  
+  for (Interaction inter : interactions) {
+    inter.updatePhysics();
+    inter.display();
+  }
+  checkHover();
+}
