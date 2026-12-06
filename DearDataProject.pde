@@ -68,3 +68,37 @@ void draw() {
   }
   checkHover();
 }
+
+// ===== WATER EFFECTS: animated background details =====
+void drawWaterEffects() {
+  // Time value that slowly increases, so the waves move
+  float t = frameCount * 0.01;
+  
+  // Wide, soft bands of light (two sine waves added together make each wave)
+  noFill();
+  for (int i = 0; i < 14; i++) {
+    float baseY = i * 65 + 20;
+    stroke(120, 200, 220, 14);
+    strokeWeight(6);
+    beginShape();
+    for (int x = 0; x <= width; x += 20) {
+      float y = baseY + sin(x * 0.012 + t * 2 + i) * 14
+                      + sin(x * 0.03 - t * 3 + i * 2) * 6;
+      vertex(x, y);
+    }
+    endShape();
+  }
+  
+  // Thin bright lines drawn on top of the wide bands
+  for (int i = 0; i < 14; i++) {
+    float baseY = i * 65 + 20;
+    stroke(190, 235, 245, 18);
+    strokeWeight(1.2);
+    beginShape();
+    for (int x = 0; x <= width; x += 20) {
+      float y = baseY + sin(x * 0.012 + t * 2 + i) * 14
+                      + sin(x * 0.03 - t * 3 + i * 2) * 6;
+      vertex(x, y);
+    }
+    endShape();
+  }
